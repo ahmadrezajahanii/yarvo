@@ -11,15 +11,15 @@ jobs:
 
     steps:
     - name: 1. Checkout Repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v6
 
     - name: 2. Setup Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v6
       with:
         node-version: 20
 
     - name: 3. Setup Java JDK 17
-      uses: actions/setup-java@v4
+      uses: actions/setup-java@v5
       with:
         distribution: 'temurin'
         java-version: '17'
@@ -376,7 +376,7 @@ jobs:
         fi
 
     - name: 10. Upload Final Package (APK + AAB)
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v6
       with:
         name: Rama-Android-Release-Package
         path: release-output/
