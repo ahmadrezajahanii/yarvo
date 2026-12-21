@@ -33,7 +33,7 @@ jobs:
         rm -rf android www
         mkdir -p www
         cp index.html www/index.html
-
+        if [ -d "assets" ]; then mkdir -p www/assets && cp -r assets/* www/assets/; fi
     - name: 5. Initialize Capacitor & Native Share/Filesystem Plugins
       run: |
         if [ ! -f "capacitor.config.json" ]; then
@@ -65,7 +65,8 @@ jobs:
           sed -i 's|<string name="app_name">.*</string>|<string name="app_name">Rama</string>|g' android/app/src/main/res/values/strings.xml
           sed -i 's|<string name="title_activity_main">.*</string>|<string name="title_activity_main">Rama</string>|g' android/app/src/main/res/values/strings.xml
         fi
-
+        LOGO_SRC=""; if [ -f "assets/rama-icon.jpg" ]; then LOGO_SRC="assets/rama-icon.jpg"; elif [ -f "assets/watermarked_img_17004484199283191741.jpg" ]; then LOGO_SRC="assets/watermarked_img_17004484199283191741.jpg"; fi; if [ -n "$LOGO_SRC" ]; then python3 -m pip install --quiet pillow || true; python3 -c "import os,sys; from PIL import Image,ImageDraw; img=Image.open(sys.argv[1]).convert('RGBA'); w,h=img.size; m=min(w,h); img=img.crop(((w-m)//2,(h-m)//2,(w+m)//2,(h+m)//2)); [((d:=f'android/app/src/main/res/mipmap-{k}'), os.makedirs(d,exist_ok=True), (r:=img.resize((s,s),Image.Resampling.LANCZOS)), r.save(f'{d}/ic_launcher.png','PNG'), (mk:=Image.new('L',(s,s),0)), ImageDraw.Draw(mk).ellipse((0,0,s-1,s-1),fill=255), (rd:=Image.new('RGBA',(s,s),(0,0,0,0))), rd.paste(r,(0,0),mk), rd.save(f'{d}/ic_launcher_round.png','PNG'), r.save(f'{d}/ic_launcher_foreground.png','PNG')) for k,s in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxhdpi',192)]]" "$LOGO_SRC" || for p in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do d="android/app/src/main/res/mipmap-${p%%:*}"; s="${p##*:}"; mkdir -p "$d"; convert "$LOGO_SRC" -resize "${s}x${s}^" -gravity center -extent "${s}x${s}" "$d/ic_launcher.png"; cp -f "$d/ic_launcher.png" "$d/ic_launcher_round.png"; cp -f "$d/ic_launcher.png" "$d/ic_launcher_foreground.png"; done; fi
+        
     - name: 7. Configure Release Keystore (Secrets or Temporary Fallback)
       env:
         KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
