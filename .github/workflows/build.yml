@@ -36,14 +36,16 @@ jobs:
 
     - name: 5. Initialize Capacitor & Native Share/Filesystem Plugins
       run: |
-        cat << 'EOF' > capacitor.config.json
+        if [ ! -f "capacitor.config.json" ]; then
+          cat << 'EOF' > capacitor.config.json
         {
           "appId": "ir.jahani.yarvo",
           "appName": "یار‌وو",
           "webDir": "www",
-          "bundledWebRuntime": true
+          "bundledWebRuntime": false
         }
         EOF
+        fi
         if [ ! -f "package.json" ]; then
           npm init -y
         fi
@@ -64,30 +66,59 @@ jobs:
           sed -i 's|<string name="title_activity_main">.*</string>|<string name="title_activity_main">یار‌وو</string>|g' android/app/src/main/res/values/strings.xml
         fi
 
-    - name: 7. Generate Official Keystore for Cafe Bazaar
+    - name: 7. Configure Release Keystore (Secrets or Temporary Fallback)
+      env:
+        KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
       run: |
-        cd android/app
-        keytool -genkeypair -v \
-          -keystore yarvo-release-key.jks \
-          -alias yarvo-key \
-          -keyalg RSA \
-          -keysize 2048 \
-          -validity 10000 \
-          -storepass Yarvo1405Pass \
-          -keypass Yarvo1405Pass \
-          -dname "CN=AhmadReza Jahani, OU=Yarvo, O=Yarvo, L=Kashan, ST=Isfahan, C=IR"
+        set -euo pipefail
+        mkdir -p android/app
+        if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+          echo "Using persistent release keystore from GitHub Secrets."
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > android/app/yarvo-release-key.jks
+          echo "USING_PERSISTENT_KEYSTORE=true" >> "$GITHUB_ENV"
+        else
+          echo "::warning::Signing secrets (KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD) are not fully configured. Generating a temporary keystore so CI can pass; updates signed with a temporary keystore will NOT install over previous APKs until these secrets are configured."
+          keytool -genkeypair -v \
+            -keystore android/app/yarvo-release-key.jks \
+            -alias yarvo-key \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass Yarvo1405Pass \
+            -keypass Yarvo1405Pass \
+            -dname "CN=AhmadReza Jahani, OU=Yarvo, O=Yarvo, L=Kashan, ST=Isfahan, C=IR"
+          echo "USING_PERSISTENT_KEYSTORE=false" >> "$GITHUB_ENV"
+        fi
 
     - name: 8. Configure Release Signing & Build APK + AAB
+      env:
+        KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
       run: |
+        set -euo pipefail
+        if [ "$USING_PERSISTENT_KEYSTORE" = "true" ]; then
+          SIGNING_STORE_PASS="$KEYSTORE_PASSWORD"
+          SIGNING_KEY_ALIAS="$KEY_ALIAS"
+          SIGNING_KEY_PASS="$KEY_PASSWORD"
+        else
+          SIGNING_STORE_PASS="Yarvo1405Pass"
+          SIGNING_KEY_ALIAS="yarvo-key"
+          SIGNING_KEY_PASS="Yarvo1405Pass"
+        fi
+
         cat << 'EOF' >> android/app/build.gradle
 
         android {
             signingConfigs {
                 release {
                     storeFile file('yarvo-release-key.jks')
-                    storePassword 'Yarvo1405Pass'
-                    keyAlias 'yarvo-key'
-                    keyPassword 'Yarvo1405Pass'
+                    storePassword System.getenv('SIGNING_STORE_PASS')
+                    keyAlias System.getenv('SIGNING_KEY_ALIAS')
+                    keyPassword System.getenv('SIGNING_KEY_PASS')
                 }
             }
             buildTypes {
@@ -102,6 +133,9 @@ jobs:
 
         cd android
         chmod +x gradlew
+        SIGNING_STORE_PASS="$SIGNING_STORE_PASS" \
+        SIGNING_KEY_ALIAS="$SIGNING_KEY_ALIAS" \
+        SIGNING_KEY_PASS="$SIGNING_KEY_PASS" \
         ./gradlew assembleRelease bundleRelease
 
     - name: 9. Package Output Files
@@ -109,9 +143,11 @@ jobs:
         mkdir -p release-output
         cp android/app/build/outputs/apk/release/app-release.apk release-output/Yarvo-v1.0-Release.apk
         cp android/app/build/outputs/bundle/release/app-release.aab release-output/Yarvo-v1.0-Bazaar.aab
-        cp android/app/yarvo-release-key.jks release-output/yarvo-release-key.jks
+        if [ "$USING_PERSISTENT_KEYSTORE" != "true" ]; then
+          cp android/app/yarvo-release-key.jks release-output/yarvo-release-key.jks
+        fi
 
-    - name: 10. Upload Final Package (APK + AAB + Keystore)
+    - name: 10. Upload Final Package (APK + AAB)
       uses: actions/upload-artifact@v4
       with:
         name: Yarvo-Android-Release-Package
