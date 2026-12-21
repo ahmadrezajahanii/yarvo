@@ -1,9 +1,11 @@
-# yarvo
+# Rama
 Your Life. One Companion.
+
+> Note: The GitHub repository remains `yarvo` and the Android application ID (`appId`) remains `ir.jahani.yarvo`.
 
 ## Merge Plan JSON Schema
 
-Yarvo supports importing daily plans using a JSON merge payload that adds or updates categories and tasks without overwriting existing data.
+Rama supports importing daily plans using a JSON merge payload that adds or updates categories and tasks without overwriting existing data.
 
 ```json
 {
@@ -34,7 +36,6 @@ Yarvo supports importing daily plans using a JSON merge payload that adds or upd
 ```
 
 ### Fields
-
 - `date`: Target date in `YYYY-MM-DD` format.
 - `mode`: Set to `"merge"` to merge with the existing plan.
 - `categories`: Array of category objects.
