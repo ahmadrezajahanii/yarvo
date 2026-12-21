@@ -1,4 +1,4 @@
-name: Build Yarvo Android App (APK & AAB)
+name: Build Rama Android App (APK & AAB)
 
 on:
   push:
@@ -33,17 +33,19 @@ jobs:
         rm -rf android www
         mkdir -p www
         cp index.html www/index.html
-
+        if [ -d "assets" ]; then mkdir -p www/assets && cp -r assets/* www/assets/; fi
     - name: 5. Initialize Capacitor & Native Share/Filesystem Plugins
       run: |
-        cat << 'EOF' > capacitor.config.json
+        if [ ! -f "capacitor.config.json" ]; then
+          cat << 'EOF' > capacitor.config.json
         {
           "appId": "ir.jahani.yarvo",
-          "appName": "یار‌وو",
+          "appName": "Rama",
           "webDir": "www",
-          "bundledWebRuntime": true
+          "bundledWebRuntime": false
         }
         EOF
+        fi
         if [ ! -f "package.json" ]; then
           npm init -y
         fi
@@ -51,7 +53,7 @@ jobs:
         npx cap add android
         npx cap sync android
 
-    - name: 6. Restore Yarvo Logos & Set Persian App Name
+    - name: 6. Restore Rama Logos & Set App Name
       run: |
         if [ "$(ls -A /tmp/custom_res)" ]; then
           if [ ! -d "/tmp/custom_res/mipmap-anydpi-v26" ]; then
@@ -60,34 +62,64 @@ jobs:
           cp -rf /tmp/custom_res/* android/app/src/main/res/
         fi
         if [ -f "android/app/src/main/res/values/strings.xml" ]; then
-          sed -i 's|<string name="app_name">.*</string>|<string name="app_name">یار‌وو</string>|g' android/app/src/main/res/values/strings.xml
-          sed -i 's|<string name="title_activity_main">.*</string>|<string name="title_activity_main">یار‌وو</string>|g' android/app/src/main/res/values/strings.xml
+          sed -i 's|<string name="app_name">.*</string>|<string name="app_name">Rama</string>|g' android/app/src/main/res/values/strings.xml
+          sed -i 's|<string name="title_activity_main">.*</string>|<string name="title_activity_main">Rama</string>|g' android/app/src/main/res/values/strings.xml
+        fi
+        LOGO_SRC=""; if [ -f "assets/rama-icon.jpg" ]; then LOGO_SRC="assets/rama-icon.jpg"; elif [ -f "assets/watermarked_img_17004484199283191741.jpg" ]; then LOGO_SRC="assets/watermarked_img_17004484199283191741.jpg"; fi; if [ -n "$LOGO_SRC" ]; then python3 -m pip install --quiet pillow || true; python3 -c "import os,sys; from PIL import Image,ImageDraw; img=Image.open(sys.argv[1]).convert('RGBA'); w,h=img.size; m=min(w,h); img=img.crop(((w-m)//2,(h-m)//2,(w+m)//2,(h+m)//2)); [((d:=f'android/app/src/main/res/mipmap-{k}'), os.makedirs(d,exist_ok=True), (r:=img.resize((s,s),Image.Resampling.LANCZOS)), r.save(f'{d}/ic_launcher.png','PNG'), (mk:=Image.new('L',(s,s),0)), ImageDraw.Draw(mk).ellipse((0,0,s-1,s-1),fill=255), (rd:=Image.new('RGBA',(s,s),(0,0,0,0))), rd.paste(r,(0,0),mk), rd.save(f'{d}/ic_launcher_round.png','PNG'), r.save(f'{d}/ic_launcher_foreground.png','PNG')) for k,s in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxhdpi',192)]]" "$LOGO_SRC" || for p in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do d="android/app/src/main/res/mipmap-${p%%:*}"; s="${p##*:}"; mkdir -p "$d"; convert "$LOGO_SRC" -resize "${s}x${s}^" -gravity center -extent "${s}x${s}" "$d/ic_launcher.png"; cp -f "$d/ic_launcher.png" "$d/ic_launcher_round.png"; cp -f "$d/ic_launcher.png" "$d/ic_launcher_foreground.png"; done; fi
+        
+    - name: 7. Configure Release Keystore (Secrets or Temporary Fallback)
+      env:
+        KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      run: |
+        set -euo pipefail
+        mkdir -p android/app
+        if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+          echo "Using persistent release keystore from GitHub Secrets."
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > android/app/yarvo-release-key.jks
+          echo "USING_PERSISTENT_KEYSTORE=true" >> "$GITHUB_ENV"
+        else
+          echo "::warning::Signing secrets (KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD) are not fully configured. Generating a temporary keystore so CI can pass; updates signed with a temporary keystore will NOT install over previous APKs until these secrets are configured."
+          keytool -genkeypair -v \
+            -keystore android/app/yarvo-release-key.jks \
+            -alias yarvo-key \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass Yarvo1405Pass \
+            -keypass Yarvo1405Pass \
+            -dname "CN=AhmadReza Jahani, OU=Yarvo, O=Yarvo, L=Kashan, ST=Isfahan, C=IR"
+          echo "USING_PERSISTENT_KEYSTORE=false" >> "$GITHUB_ENV"
         fi
 
-    - name: 7. Generate Official Keystore for Cafe Bazaar
-      run: |
-        cd android/app
-        keytool -genkeypair -v \
-          -keystore yarvo-release-key.jks \
-          -alias yarvo-key \
-          -keyalg RSA \
-          -keysize 2048 \
-          -validity 10000 \
-          -storepass Yarvo1405Pass \
-          -keypass Yarvo1405Pass \
-          -dname "CN=AhmadReza Jahani, OU=Yarvo, O=Yarvo, L=Kashan, ST=Isfahan, C=IR"
-
     - name: 8. Configure Release Signing & Build APK + AAB
+      env:
+        KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
       run: |
+        set -euo pipefail
+        if [ "$USING_PERSISTENT_KEYSTORE" = "true" ]; then
+          SIGNING_STORE_PASS="$KEYSTORE_PASSWORD"
+          SIGNING_KEY_ALIAS="$KEY_ALIAS"
+          SIGNING_KEY_PASS="$KEY_PASSWORD"
+        else
+          SIGNING_STORE_PASS="Yarvo1405Pass"
+          SIGNING_KEY_ALIAS="yarvo-key"
+          SIGNING_KEY_PASS="Yarvo1405Pass"
+        fi
+
         cat << 'EOF' >> android/app/build.gradle
 
         android {
             signingConfigs {
                 release {
                     storeFile file('yarvo-release-key.jks')
-                    storePassword 'Yarvo1405Pass'
-                    keyAlias 'yarvo-key'
-                    keyPassword 'Yarvo1405Pass'
+                    storePassword System.getenv('SIGNING_STORE_PASS')
+                    keyAlias System.getenv('SIGNING_KEY_ALIAS')
+                    keyPassword System.getenv('SIGNING_KEY_PASS')
                 }
             }
             buildTypes {
@@ -102,17 +134,22 @@ jobs:
 
         cd android
         chmod +x gradlew
+        SIGNING_STORE_PASS="$SIGNING_STORE_PASS" \
+        SIGNING_KEY_ALIAS="$SIGNING_KEY_ALIAS" \
+        SIGNING_KEY_PASS="$SIGNING_KEY_PASS" \
         ./gradlew assembleRelease bundleRelease
 
     - name: 9. Package Output Files
       run: |
         mkdir -p release-output
-        cp android/app/build/outputs/apk/release/app-release.apk release-output/Yarvo-v1.0-Release.apk
-        cp android/app/build/outputs/bundle/release/app-release.aab release-output/Yarvo-v1.0-Bazaar.aab
-        cp android/app/yarvo-release-key.jks release-output/yarvo-release-key.jks
+        cp android/app/build/outputs/apk/release/app-release.apk release-output/Rama-v1.0-Release.apk
+        cp android/app/build/outputs/bundle/release/app-release.aab release-output/Rama-v1.0-Bazaar.aab
+        if [ "$USING_PERSISTENT_KEYSTORE" != "true" ]; then
+          cp android/app/yarvo-release-key.jks release-output/yarvo-release-key.jks
+        fi
 
-    - name: 10. Upload Final Package (APK + AAB + Keystore)
+    - name: 10. Upload Final Package (APK + AAB)
       uses: actions/upload-artifact@v4
       with:
-        name: Yarvo-Android-Release-Package
+        name: Rama-Android-Release-Package
         path: release-output/

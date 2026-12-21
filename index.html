@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>یار‌وو | Yarvo — همراه تو در تمام مسیر زندگی</title>
+<title>Rama — همراه تو در تمام مسیر زندگی</title><link rel="icon" type="image/jpeg" href="assets/watermarked_img_17004484199283191741.jpg"><link rel="apple-touch-icon" href="assets/watermarked_img_17004484199283191741.jpg">
 <style>
 :root{--bg:#0b1120;--surface:#1e293b;--surface-light:#334155;--text:#f8fafc;--muted:#94a3b8;--primary:#38bdf8;--primary-dark:#0284c7;--accent:#a855f7;--success:#10b981;--warning:#f59e0b;--danger:#ef4444;--border:rgba(255,255,255,0.08);--radius:16px}
 body.light-mode{--bg:#f1f5f9;--surface:#ffffff;--surface-light:#e2e8f0;--text:#0f172a;--muted:#64748b;--border:rgba(15,23,42,0.1)}
@@ -118,7 +118,7 @@ input[type="text"],input[type="email"],input[type="password"],input[type="number
 .color-swatch-row{display:flex;gap:10px;align-items:center;margin-top:8px}
 .color-dot-btn{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer}
 .color-dot-btn.active{border-color:var(--text);transform:scale(1.12)}
-</style>
+.now-next-card{background:var(--surface);border:1px solid var(--primary);border-radius:14px;padding:10px 12px;margin-bottom:10px;}.nn-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:.82rem;font-weight:bold;color:var(--primary);}.nn-row{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:10px;padding:7px 9px;margin-top:5px;}.nn-row.nn-now{border:1px solid var(--accent);}.nn-tag{font-size:.66rem;padding:2px 6px;border-radius:8px;white-space:nowrap;font-weight:bold;background:var(--surface-light);color:var(--text);}.nn-tag.now{background:var(--accent);color:#0f172a;}.nn-text{flex:1;font-size:.8rem;line-height:1.4;}.meta-badge{font-size:.66rem;padding:2px 6px;border-radius:8px;background:var(--surface-light);color:var(--muted);white-space:nowrap;}.snooze-btn{background:var(--surface-light);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:3px 7px;font-size:.66rem;cursor:pointer;white-space:nowrap;}.all-cats-toggle{width:100%;margin:6px 0 8px;}.fab-quick-btn{position:fixed;bottom:74px;left:72px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#0f172a;border:none;font-size:1.25rem;box-shadow:0 4px 12px rgba(0,0,0,.35);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:50;}</style>
 </head>
 <body data-brand="blue">
 
@@ -129,10 +129,10 @@ input[type="text"],input[type="email"],input[type="password"],input[type="number
 <div class="modal-overlay" id="pinLockModal" style="z-index:200;background:var(--bg);">
     <div class="modal-card" style="text-align:center;max-width:320px;">
         <div class="brand-logo-circle" style="margin:0 auto 12px auto;width:50px;height:50px;font-size:1.5rem;">🔒</div>
-        <h3 style="margin-bottom:8px;color:var(--primary);">قفل امنیتی یار‌وو</h3>
+        <h3 style="margin-bottom:8px;color:var(--primary);">قفل امنیتی Rama</h3>
         <p style="font-size:.76rem;color:var(--muted);margin-bottom:14px;">رمز ۴ رقمی خود را وارد کنید:</p>
         <input type="password" id="pinUnlockInput" maxlength="4" inputmode="numeric" autocomplete="off" style="text-align:center;font-size:1.4rem;letter-spacing:8px;margin-bottom:12px;" placeholder="••••">
-        <button class="btn success" id="pinUnlockBtn" style="width:100%;padding:11px;">ورود به یار‌وو</button>
+        <button class="btn success" id="pinUnlockBtn" style="width:100%;padding:11px;">ورود به Rama</button>
     </div>
 </div>
 
@@ -140,7 +140,7 @@ input[type="text"],input[type="email"],input[type="password"],input[type="number
 <div class="modal-overlay" id="updateModal" style="z-index:190;">
     <div class="modal-card" style="text-align:center;max-width:360px;">
         <div class="brand-logo-circle" style="margin:0 auto 10px auto;width:48px;height:48px;font-size:1.4rem;">🚀</div>
-        <h3 style="color:var(--primary);margin-bottom:4px;">نسخه جدید یار‌وو منتشر شد!</h3>
+        <h3 style="color:var(--primary);margin-bottom:4px;">نسخه جدید Rama منتشر شد!</h3>
         <small style="color:var(--accent);font-weight:bold;display:block;margin-bottom:10px;" id="updateVersionBadge">نسخه جدید</small>
         <div style="background:var(--bg);padding:10px 12px;border-radius:10px;text-align:right;font-size:.78rem;color:var(--text);margin-bottom:14px;line-height:1.6;" id="updateChangelogBox"></div>
         <div style="display:flex;gap:8px;">
@@ -154,7 +154,7 @@ input[type="text"],input[type="email"],input[type="password"],input[type="number
     <div class="brand-area">
         <div class="brand-logo-circle">Y</div>
         <div class="brand-texts">
-            <h1>یار‌وو <span>Yarvo</span></h1>
+            <h1>Rama</h1>
             <p>همراه تو در تمام مسیر زندگی. | Your Life. One Companion.</p>
         </div>
     </div>
@@ -213,7 +213,7 @@ input[type="text"],input[type="email"],input[type="password"],input[type="number
             </div>
         </div>
         <div id="specialDayNotice" class="notice-banner"></div>
-        <div id="todayCategoriesList"></div>
+        <div id="nowNextCard" class="now-next-card"></div><button class="btn secondary all-cats-toggle" id="toggleAllCatsBtn" onclick="toggleShowAllCategories()">نمایش همه دسته‌ها</button><div id="todayCategoriesList" style="display:none;"></div>
         <div class="section-card" style="margin-top:10px;">
             <h3>📝 یادداشت و دستاوردهای امروز</h3>
             <textarea id="dailyNoteInput" rows="2" placeholder="خلاصه دستاوردها، تعداد فاکتورها، مطالعه یا نکات مهم امروز..."></textarea>
@@ -330,7 +330,7 @@ input[type="text"],input[type="email"],input[type="password"],input[type="number
         </div>
 
         <div class="section-card">
-            <h3>🎨 ۲. رنگ برند و ظاهر شخصی یار‌وو</h3>
+            <h3>🎨 ۲. رنگ برند و ظاهر شخصی Rama</h3>
             <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span style="font-size:.78rem;color:var(--muted);">انتخاب تم رنگی اصلی برنامه:</span>
                 <div class="color-swatch-row">
@@ -385,7 +385,7 @@ input[type="text"],input[type="email"],input[type="password"],input[type="number
     </section>
 </main>
 
-<button class="fab-btn" id="fabAddBtn" onclick="openTaskModal()" aria-label="افزودن کار">+</button>
+<button class="fab-btn" id="fabAddBtn" onclick="openTaskModal()" aria-label="افزودن کار">+</button><button class="fab-quick-btn" id="fabQuickCaptureBtn" onclick="quickCaptureToBrainDump()" title="ثبت سریع در پارکینگ ذهن" aria-label="ثبت سریع">💭</button>
 
 <!-- مودال Zen -->
 <div class="modal-overlay" id="zenModal">
@@ -403,7 +403,7 @@ input[type="text"],input[type="email"],input[type="password"],input[type="number
             <button class="btn success" style="padding:12px;" onclick="completeZenTask()">✅ انجام شد (+10 XP)</button>
             <button class="btn purple" style="padding:12px;" onclick="startZenTimer()">⏱️ شروع تایمر ۲۵ دقیقه</button>
         </div>
-        <button class="btn secondary" style="width:100%;" onclick="nextZenTask()">⏭️ فعلاً رد شو، کار بعدی رو بیار</button>
+        <button class="btn" style="width:100%;margin-bottom:8px;padding:11px;background:var(--accent);color:#0f172a;font-weight:bold;" onclick="startZenTimer(5)">⚡ شروع ۵ دقیقه‌ای</button><button class="btn secondary" style="width:100%;" onclick="nextZenTask()">⏭️ فعلاً رد شو، کار بعدی رو بیار</button>
     </div>
 </div>
 
@@ -454,7 +454,7 @@ input[type="text"],input[type="email"],input[type="password"],input[type="number
             </div>
             <div>
                 <small style="color:var(--muted);display:block;margin-bottom:4px;">🪜 ریزقدم‌های ۲ دقیقه‌ای (هر خط یک قدم کوچک):</small>
-                <textarea id="modalTaskSubtasks" rows="3" placeholder="مثلاً:&#10;۱. باز کردن فایل مقاله&#10;۲. نوشتن فقط ۳ خط اول"></textarea>
+                <textarea id="modalTaskSubtasks" rows="3" placeholder="مثلاً:&#10;۱. باز کردن فایل مقاله&#10;۲. نوشتن فقط ۳ خط اول"></textarea></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div><small style="color:var(--muted);display:block;margin-bottom:4px;">⏱ زمان تخمینی (دقیقه):</small><input type="number" id="modalTaskEstMinutes" min="1" placeholder="مثلاً 15"></div><div><small style="color:var(--muted);display:block;margin-bottom:4px;">🕐 بازه زمانی:</small><input type="text" id="modalTaskTimeBlock" list="timeBlockOptions" placeholder="morning / midday / evening / HH:MM"><datalist id="timeBlockOptions"><option value="morning"><option value="midday"><option value="evening"></datalist></div>
             </div>
             <div>
                 <small style="color:var(--muted);display:block;margin-bottom:4px;">روزهای تکرار در هفته:</small>
@@ -480,7 +480,7 @@ input[type="text"],input[type="email"],input[type="password"],input[type="number
 
 <script>
 'use strict';
-const APP_CURRENT_VERSION = '2.2.0';
+const APP_CURRENT_VERSION = '2.3.0';
 const DEFAULT_API_BASE = 'https://farshiko.com/wp-json/yarvo/v1';
 const DB_KEY = 'yarvoTrackerDB_v1';
 const LEGACY_DB_KEY = 'lifeTrackerDB_v2';
@@ -585,7 +585,7 @@ const defaultSettings = () => ({ theme: 'dark', brandColor: 'blue', pinHash: '',
 const LOCAL_ONLY_SETTINGS = ['pinHash', 'pinSalt', 'cloudToken', 'cloudUser', 'lastSync', 'lastServerUpdatedAt', 'autoSync', 'apiUrl'];
 
 /* ---------------- نرمال‌سازی دیتابیس + نقشه یکتای taskTitles ---------------- */
-function normalizeDb(raw, localSettings) {
+function normalizeTimeBlock(v) { const s = String(v || '').trim(); if (['morning', 'midday', 'evening'].includes(s)) return s; return /^\d{1,2}:\d{2}$/.test(s) ? s : ''; } function normalizeEstMinutes(v) { const n = Number(v); return (Number.isFinite(n) && n > 0) ? Math.round(n) : null; } function normalizeDb(raw, localSettings) {
     const src = (raw && typeof raw === 'object') ? raw : {};
     const out = {
         categories: [], records: {}, brainDump: [],
@@ -605,7 +605,7 @@ function normalizeDb(raw, localSettings) {
                     days: (Array.isArray(i.days) ? i.days : []).filter(d => ALL_DAYS.includes(d)),
                     priority: i.prioLevel === 'urgent' || (!i.prioLevel && !!i.priority),
                     prioLevel: ['urgent', 'important', 'normal'].includes(i.prioLevel) ? i.prioLevel : (i.priority ? 'urgent' : 'normal'),
-                    subtasks: (Array.isArray(i.subtasks) ? i.subtasks : []).map(String)
+                    subtasks: (Array.isArray(i.subtasks) ? i.subtasks : []).map(String), estMinutes: normalizeEstMinutes(i.estMinutes), timeBlock: normalizeTimeBlock(i.timeBlock), snoozedUntil: (typeof i.snoozedUntil === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(i.snoozedUntil) ? i.snoozedUntil : '')
                 };
             })
         });
@@ -700,7 +700,7 @@ function rememberTitles(items) {
 }
 function fullItems(iso) {
     const dayId = getDayCodeFromISO(iso).id, list = [];
-    db.categories.forEach(cat => cat.items.forEach(item => { if (item.days.includes(dayId)) list.push({ ...item, catId: cat.id }); }));
+    db.categories.forEach(cat => cat.items.forEach(item => { if (item.days.includes(dayId) && (!item.snoozedUntil || item.snoozedUntil <= iso)) list.push({ ...item, catId: cat.id }); }));
     return list;
 }
 
@@ -708,7 +708,7 @@ function fullItems(iso) {
 function visibleItems(iso) {
     const all = fullItems(iso);
     if (db.settings.energyMode !== 'low') return all;
-    const urgent = all.filter(isItemUrgent);
+    const shortOrMicro = all.filter(i => (i.estMinutes && i.estMinutes <= 15) || (Array.isArray(i.subtasks) && i.subtasks.length > 0)); if (shortOrMicro.length) return shortOrMicro; const urgent = all.filter(isItemUrgent);
     if (urgent.length) return urgent;
     const important = all.filter(i => i.prioLevel === 'important');
     return important.length ? important : all;
@@ -916,7 +916,7 @@ function handleServerVersionObject(vInfo, manualCheck = false) {
         $('updateDownloadLink').href = safeUrl(vInfo.update_url);
         $('updateLaterBtn').style.display = vInfo.force_update ? 'none' : 'inline-flex';
         $('updateModal').style.display = 'flex';
-    } else if (manualCheck) showToast(`✔ شما از آخرین نسخه یار‌وو (${APP_CURRENT_VERSION}) استفاده می‌کنید.`);
+    } else if (manualCheck) showToast(`✔ شما از آخرین نسخه Rama (${APP_CURRENT_VERSION}) استفاده می‌کنید.`);
 }
 async function checkServerVersion(manual = false) {
     if (manual) showToast('در حال بررسی آپدیت از سرور...');
@@ -1021,7 +1021,7 @@ function useStreakShieldPrompt() {
     const rec = db.records[selectedDateStr] || {};
     if (rec.shieldUsed) return showToast('🛡️ سپر محافظ برای این روز فعال است.');
     if ((db.gamification.shields || 0) <= 0) return alert('سپر محافظی ندارید! با رسیدن به هر سطح جدید (هر ۱۰۰ XP) یک سپر می‌گیرید.');
-    if (confirm('🛡️ آیا برای این روز از ۱ «سپر محافظ یار‌وو» استفاده شود تا استمرار نشکند؟')) {
+    if (confirm('🛡️ آیا برای این روز از ۱ «سپر محافظ Rama» استفاده شود تا استمرار نشکند؟')) {
         db.gamification.shields--; touchSnapshot(selectedDateStr).shieldUsed = true;
         saveDatabase(); updateGamificationBar(); renderTodayView(); showToast('🛡️ سپر محافظ فعال شد!');
     }
@@ -1061,16 +1061,16 @@ function renderZenCard() {
 }
 function completeZenTask() { const item = zenQueue[zenIndex]; if (!item) return; setTaskChecked(selectedDateStr, item.id, true); playDopamineSound('done'); launchConfetti(); renderTodayView(); closeZenModal(); }
 function nextZenTask() { if (zenQueue.length <= 1) return showToast('فقط همین یک کار باقی مانده است!'); zenIndex = (zenIndex + 1) % zenQueue.length; renderZenCard(); }
-function startZenTimer() { const item = zenQueue[zenIndex]; if (!item) return; closeZenModal(); openVisualTimer(item.catId); }
+function startZenTimer(mins = 25) { const item = zenQueue[zenIndex]; if (!item) return; closeZenModal(); openVisualTimer(item.catId, mins); }
 function closeZenModal() { $('zenModal').style.display = 'none'; }
 
 /* ---------------- تایمر بصری ضدخواب ---------------- */
 let timerInterval = null, timerTotalSec = 1500, timerRemainSec = 1500, timerEndTs = 0, timerRunning = false, activeTimerCatId = null, timerLogDate = null;
-function openVisualTimer(catId) {
+function openVisualTimer(catId, presetMin = 25) {
     activeTimerCatId = catId; timerLogDate = selectedDateStr;
     const cat = db.categories.find(c => c.id === catId);
     $('timerCatTitle').textContent = `⏱️ تایمر: ${cat ? cat.title.slice(0, 22) : ''}`;
-    setTimerPreset(25); $('timerModal').style.display = 'flex';
+    setTimerPreset(presetMin); $('timerModal').style.display = 'flex';
 }
 function setTimerPreset(m) {
     clearInterval(timerInterval); timerRunning = false; timerTotalSec = m * 60; timerRemainSec = timerTotalSec;
@@ -1145,7 +1145,7 @@ function renderBrainDump() {
 }
 
 /* ---------------- نمای امروز ---------------- */
-function priorityBadgeHTML(item) {
+let showAllTodayCats = false; function toggleShowAllCategories() { showAllTodayCats = !showAllTodayCats; renderTodayView(); } function timeBlockLabel(tb) { if (tb === 'morning') return 'صبح'; if (tb === 'midday') return 'ظهر'; if (tb === 'evening') return 'عصر/شب'; return tb || ''; } function metaBadgesHTML(item) { let h = ''; if (item.estMinutes) h += '<span class="meta-badge">' + item.estMinutes + ' دقیقه</span>'; if (item.timeBlock) h += '<span class="meta-badge">' + esc(timeBlockLabel(item.timeBlock)) + '</span>'; return h; } function snoozeTaskToTomorrow(catId, itemId) { const cat = db.categories.find(c => c.id === catId); if (!cat) return; const item = cat.items.find(i => i.id === itemId); if (!item) return; const dt = parseSafeLocalDate(selectedDateStr); dt.setDate(dt.getDate() + 1); const tmrIso = formatDateISO(dt), tmrDay = getDayCodeFromISO(tmrIso).id; if (!item.days.includes(tmrDay)) item.days.push(tmrDay); item.snoozedUntil = tmrIso; saveDatabase(); renderTodayView(); showToast('با خیال راحت رفت برای فردا 🌱'); } function quickCaptureToBrainDump() { const txt = prompt('فکر یا کار ناگهانی برای پارکینگ ذهن:'); if (!txt || !txt.trim()) return; db.brainDump.unshift({ id: 'bd_' + Date.now(), text: txt.trim(), date: getJalaliString(selectedDateStr) }); saveDatabase(); if (typeof renderBrainDump === 'function') renderBrainDump(); showToast('💭 سریع در پارکینگ ذهن ذخیره شد'); } function renderNowNextCard(visible, checks) { const box = $('nowNextCard'); if (!box) return; const unchecked = visible.filter(i => !checks[i.id]); if (unchecked.length === 0) { box.innerHTML = '<div class="nn-header"><span>الان / بعدی</span><span>شروع تازه امروز ✨</span></div><div style="font-size:.8rem;color:var(--muted);">همه کارهای فعال امروز انجام شده است.</div>'; return; } const nowItem = unchecked[0]; const rest = unchecked.slice(1); const nextItems = rest.filter(i => isItemUrgent(i) || i.prioLevel === 'important').slice(0, 2); if (nextItems.length < 2) { rest.forEach(i => { if (nextItems.length < 2 && !nextItems.some(n => n.id === i.id)) nextItems.push(i); }); } let html = '<div class="nn-header"><span>الان / بعدی</span><span>' + (calcStreak() === 0 ? 'شروع تازه امروز 🌱' : 'تمرکز آرام') + '</span></div>'; html += '<div class="nn-row nn-now"><span class="nn-tag now">الان</span><span class="nn-text">' + esc(nowItem.text) + '</span>' + metaBadgesHTML(nowItem) + '<button class="snooze-btn" data-action="snooze-tomorrow" data-cat="' + esc(nowItem.catId) + '" data-id="' + esc(nowItem.id) + '">بنداز فردا</button></div>'; nextItems.forEach(n => { html += '<div class="nn-row"><span class="nn-tag">بعدی</span><span class="nn-text">' + esc(n.text) + '</span>' + metaBadgesHTML(n) + '</div>'; }); box.innerHTML = html; } function priorityBadgeHTML(item) {
     const lvl = item.prioLevel || (item.priority ? 'urgent' : 'normal');
     if (lvl === 'urgent') return '<span class="priority-badge prio-urgent">🔥 فوری</span>';
     if (lvl === 'important') return '<span class="priority-badge prio-important">⭐ مهم</span>';
@@ -1162,7 +1162,7 @@ function renderTodayView() {
     $('todayProgressBar').style.width = st.pct + '%';
     $('todayDoneCount').innerText = `${st.done} از ${st.total} کار انجام شده`;
     $('todayPctCircle').innerText = st.pct + '%';
-    $('headerStreak').innerText = `🔥 ${calcStreak()} روز`;
+    const _sk = calcStreak(); $('headerStreak').innerText = _sk > 0 ? `🔥 ${_sk} روز` : '🌱 شروع تازه امروز';
     $('shieldStatusToday').innerText = db.records[selectedDateStr]?.shieldUsed ? '🛡️ محافظت‌شده با سپر' : 'هدف: +۷۰٪';
 
     const dayInfo = getDayCodeFromISO(selectedDateStr), notice = $('specialDayNotice');
@@ -1174,7 +1174,7 @@ function renderTodayView() {
 
     const list = $('todayCategoriesList'); list.innerHTML = '';
     const rec = db.records[selectedDateStr] || {}, checks = rec.checks || {}, subChecks = rec.subChecks || {}, focusMins = rec.focusMinutes || {};
-    const visible = visibleItems(selectedDateStr);
+    const visible = visibleItems(selectedDateStr); renderNowNextCard(visible, checks); const _tBtn = $('toggleAllCatsBtn'); if (_tBtn) _tBtn.innerText = showAllTodayCats ? 'بستن دسته‌ها' : 'نمایش همه دسته‌ها'; list.style.display = showAllTodayCats ? 'block' : 'none';
 
     db.categories.forEach(cat => {
         const activeItems = visible.filter(i => i.catId === cat.id);
@@ -1193,7 +1193,7 @@ function renderTodayView() {
             const isChecked = !!checks[item.id];
             const wrap = document.createElement('div'); wrap.className = 'task-wrapper';
             const row = document.createElement('div'); row.className = `task-row ${isChecked ? 'done' : ''}`;
-            row.innerHTML = `<label class="task-label"><input type="checkbox" ${isChecked ? 'checked' : ''}><span>${esc(item.text)}</span></label>${priorityBadgeHTML(item)}<button class="nav-icon-btn" style="width:26px;height:26px;" data-action="edit-task" data-cat="${esc(cat.id)}" data-id="${esc(item.id)}" aria-label="ویرایش">✏️</button>`;
+            row.innerHTML = `<label class="task-label"><input type="checkbox" ${isChecked ? 'checked' : ''}><span>${esc(item.text)}</span></label>${priorityBadgeHTML(item)}${metaBadgesHTML(item)}<button class="snooze-btn" data-action="snooze-tomorrow" data-cat="${esc(cat.id)}" data-id="${esc(item.id)}" title="بنداز فردا">بنداز فردا</button><button class="nav-icon-btn" style="width:26px;height:26px;" data-action="edit-task" data-cat="${esc(cat.id)}" data-id="${esc(item.id)}" aria-label="ویرایش">✏️</button>`;
             row.querySelector('input').addEventListener('change', e => {
                 setTaskChecked(selectedDateStr, item.id, e.target.checked);
                 if (e.target.checked) { playDopamineSound('done'); if (calcDateStats(selectedDateStr, db.settings.energyMode === 'low').pct === 100) launchConfetti(); }
@@ -1203,7 +1203,7 @@ function renderTodayView() {
 
             if (item.subtasks && item.subtasks.length > 0) {
                 const subBox = document.createElement('div'); subBox.className = 'subtasks-box';
-                item.subtasks.forEach((stText, sIdx) => {
+                const _lowSub = db.settings.energyMode === 'low'; let _shownLow = false; item.subtasks.forEach((stText, sIdx) => { if (_lowSub && (!!subChecks[item.id + '_' + sIdx] || _shownLow)) return; if (_lowSub) _shownLow = true;
                     const subKey = `${item.id}_${sIdx}`, done = !!subChecks[subKey];
                     const sRow = document.createElement('label'); sRow.className = `subtask-item ${done ? 'done' : ''}`;
                     const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = done;
@@ -1236,7 +1236,7 @@ function switchView(viewName, btnEl) {
     $('view-' + viewName).classList.add('active');
     document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
     if (btnEl) btnEl.classList.add('active');
-    $('fabAddBtn').style.display = (viewName === 'today') ? 'flex' : 'none';
+    $('fabAddBtn').style.display = (viewName === 'today') ? 'flex' : 'none'; const _fq = $('fabQuickCaptureBtn'); if (_fq) _fq.style.display = (viewName === 'today') ? 'flex' : 'none';
     if (viewName === 'brain') renderBrainDump();
     if (viewName === 'stats') renderAnalytics();
     if (viewName === 'reports' && !$('reportTextOutput').value) generateFormattedReport('1d');
@@ -1321,7 +1321,7 @@ function renderAnalytics() {
 
 function generateFormattedReport(rangeType) {
     const title = rangeTitles[rangeType], dateList = getDatesForRange(rangeType);
-    let text = `✨ یار‌وو | Yarvo — همراه تو در تمام مسیر زندگی\n📊 ${title}\n----------------------------------------\n`;
+    let text = `✨ Rama — همراه تو در تمام مسیر زندگی\n📊 ${title}\n----------------------------------------\n`;
     if (rangeType === '1d') {
         const st = calcDateStats(selectedDateStr), mins = calcDateFocusMinutes(selectedDateStr);
         const entries = snapshotEntries(selectedDateStr), checks = db.records[selectedDateStr]?.checks || {}, focusMins = db.records[selectedDateStr]?.focusMinutes || {};
@@ -1365,7 +1365,7 @@ async function copyTextUniversal(text) {
     const tmp = document.createElement('textarea'); tmp.value = text; document.body.appendChild(tmp); tmp.select(); document.execCommand('copy'); document.body.removeChild(tmp); return true;
 }
 async function nativeShareText(title, text) {
-    if (window.Capacitor?.Plugins?.Share) { try { await window.Capacitor.Plugins.Share.share({ title, text, dialogTitle: 'اشتراک‌گذاری گزارش یار‌وو' }); return; } catch (e) {} }
+    if (window.Capacitor?.Plugins?.Share) { try { await window.Capacitor.Plugins.Share.share({ title, text, dialogTitle: 'اشتراک‌گذاری گزارش Rama' }); return; } catch (e) {} }
     if (navigator.share) { try { await navigator.share({ title, text }); return; } catch (e) {} }
     await copyTextUniversal(text); showToast('متن در کلیپ‌بورد کپی شد!');
 }
@@ -1381,7 +1381,7 @@ async function nativeExportAndShareFile(fileName, contentString, mimeType) {
     showToast(`فایل ${fileName} آماده شد`);
 }
 async function copyReportBox() { const b = $('reportTextOutput'); if (!b.value) generateFormattedReport('1d'); await copyTextUniversal(b.value); showToast('متن گزارش کپی شد!'); }
-async function shareReportText() { const b = $('reportTextOutput'); if (!b.value) generateFormattedReport('1d'); await nativeShareText('گزارش یار‌وو | Yarvo', b.value); }
+async function shareReportText() { const b = $('reportTextOutput'); if (!b.value) generateFormattedReport('1d'); await nativeShareText('گزارش Rama', b.value); }
 
 function csvCell(v) {
     let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
@@ -1394,7 +1394,7 @@ async function exportCSV() {
         const st = calcDateStats(iso);
         csv += [iso, getJalaliString(iso), getDayCodeFromISO(iso).name, st.pct + '%', calcDateFocusMinutes(iso), st.done, st.total, db.records[iso]?.note || ''].map(csvCell).join(',') + '\n';
     });
-    await nativeExportAndShareFile(`Yarvo_History_${selectedDateStr}.csv`, csv, 'text/csv;charset=utf-8;');
+    await nativeExportAndShareFile(`Rama_History_${selectedDateStr}.csv`, csv, 'text/csv;charset=utf-8;');
 }
 
 /* ---------------- مودال کار ---------------- */
@@ -1408,7 +1408,7 @@ function openTaskModal(catId = null, itemId = null) {
         $('modalTaskSubtasks').value = (item.subtasks || []).join('\n'); select.value = catId; modalSelectedDays = [...item.days];
     } else {
         $('modalTaskTitle').innerText = 'افزودن کار جدید'; $('modalEditItemId').value = '';$('modalTaskText').value = '';
-        $('modalTaskPriorityLevel').value = 'normal';$('modalTaskSubtasks').value = '';
+        $('modalTaskPriorityLevel').value = 'normal';$('modalTaskSubtasks').value = ''; if ($('modalTaskEstMinutes')) $('modalTaskEstMinutes').value = ''; if ($('modalTaskTimeBlock')) $('modalTaskTimeBlock').value = '';
         if (catId) select.value = catId; modalSelectedDays = ALL_DAYS.slice();
     }
     renderModalDaysChips(); $('taskModal').style.display = 'flex';
@@ -1429,7 +1429,7 @@ function saveModalTask() {
     const subtasks = $('modalTaskSubtasks').value.split('\n').map(s => s.trim()).filter(Boolean);
     if (!text || modalSelectedDays.length === 0) return alert('عنوان کار و حداقل یک روز را انتخاب کنید.');
     const cat = db.categories.find(c => c.id === catId); if (!cat) return alert('بخش نامعتبر است.');
-    const taskObj = { id: editId || ('h_' + Date.now()), text, days: [...modalSelectedDays], priority: prioLevel === 'urgent', prioLevel, subtasks };
+    const estMinutes = normalizeEstMinutes($('modalTaskEstMinutes') ? $('modalTaskEstMinutes').value : null); const timeBlock = normalizeTimeBlock($('modalTaskTimeBlock') ? $('modalTaskTimeBlock').value : ''); const prevItem = editId ? (db.categories.find(c => c.items.some(i => i.id === editId))?.items.find(i => i.id === editId) || null) : null; const taskObj = { id: editId || ('h_' + Date.now()), text, days: [...modalSelectedDays], priority: prioLevel === 'urgent', prioLevel, subtasks, estMinutes, timeBlock, snoozedUntil: prevItem ? (prevItem.snoozedUntil || '') : '' };
     rememberTitles([taskObj]);
     if (editId) {
         const oldCat = db.categories.find(c => c.items.some(i => i.id === editId));
@@ -1503,7 +1503,7 @@ document.addEventListener('click', e => {
         case 'cat-edit': editCategoryStart(cat); break;
         case 'cat-delete': deleteCategory(cat); break;
         case 'bd-convert': convertBrainDumpToTask(id); break;
-        case 'bd-delete': deleteBrainDump(id); break;
+        case 'bd-delete': deleteBrainDump(id); break; case 'snooze-tomorrow': snoozeTaskToTomorrow(cat, id); break;
     }
 });
 $('pinUnlockBtn').addEventListener('click', verifyPinLock);$('pinUnlockInput').addEventListener('keydown', e => { if (e.key === 'Enter') verifyPinLock(); });
@@ -1521,14 +1521,14 @@ function applyImportedBackup(text) {
     db = normalizeDb(parsed, db.settings);
     saveDatabase(); refreshAllUI(); showToast('✔ اطلاعات بازیابی شد!');
 }
-async function downloadBackupJSON() { await nativeExportAndShareFile(`Yarvo_Backup_${selectedDateStr}.json`, JSON.stringify(safeBackupObject(), null, 2), 'application/json'); }
+async function downloadBackupJSON() { await nativeExportAndShareFile(`Rama_Backup_${selectedDateStr}.json`, JSON.stringify(safeBackupObject(), null, 2), 'application/json'); }
 function importBackupJSON(event) {
     const file = event.target.files[0]; if (!file) return;
     if (file.size > 20 * 1024 * 1024) { event.target.value = ''; return alert('فایل بیش از حد بزرگ است.'); }
     const reader = new FileReader(); reader.onload = e => applyImportedBackup(String(e.target.result)); reader.readAsText(file); event.target.value = '';
 }
 async function exportBackupToText() { const str = JSON.stringify(safeBackupObject()); $('backupCodeBox').value = str; await copyTextUniversal(str); showToast('کد پشتیبان کپی شد!'); }
-function importBackupFromText() { applyImportedBackup($('backupCodeBox').value.trim()); }
+function importBackupFromText() { applyImportedBackup($('backupCodeBox').value.trim()); } function mergePlanFromText() { const box = $('mergePlanCodeBox'); if (!box) return; const raw = box.value.trim(); if (!raw) return showToast('لطفاً کد JSON ادغام برنامه را وارد کنید.'); let p; try { p = JSON.parse(raw); } catch (e) { return alert('ساختار JSON نامعتبر است.'); } if (!p || typeof p !== 'object' || (!Array.isArray(p.categories) && !Array.isArray(p.tasks))) return alert('باید حداقل یکی از آرایه‌های categories یا tasks وجود داشته باشد.'); let cAdd = 0, cUpd = 0, tAdd = 0, tUpd = 0; (Array.isArray(p.categories) ? p.categories : []).forEach(c => { if (!c || !c.id) return; const cid = String(c.id); const ex = db.categories.find(x => x.id === cid); if (ex) { if (c.title) ex.title = String(c.title); if (c.badge !== undefined) ex.badge = String(c.badge); cUpd++; } else { db.categories.push({ id: cid, title: String(c.title || 'بدون نام'), badge: String(c.badge || ''), items: [] }); cAdd++; } }); (Array.isArray(p.tasks) ? p.tasks : []).forEach(t => { if (!t || !t.id || !t.text) return; const tid = String(t.id); let targetCat = db.categories.find(x => x.id === String(t.categoryId || '')); if (!targetCat) { targetCat = db.categories[0]; if (!targetCat) return; } const validDays = (Array.isArray(t.days) ? t.days : []).filter(d => ALL_DAYS.includes(d)); const pl = ['urgent', 'important', 'normal'].includes(t.prioLevel) ? t.prioLevel : 'normal'; const obj = { id: tid, text: String(t.text), days: validDays.length ? validDays : [getDayCodeFromISO(p.date || selectedDateStr).id], priority: pl === 'urgent', prioLevel: pl, subtasks: (Array.isArray(t.subtasks) ? t.subtasks : []).map(String), estMinutes: normalizeEstMinutes(t.estMinutes), timeBlock: normalizeTimeBlock(t.timeBlock), snoozedUntil: (typeof t.snoozedUntil === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(t.snoozedUntil) ? t.snoozedUntil : '') }; const oldCat = db.categories.find(c => c.items.some(i => i.id === tid)); if (oldCat) { if (oldCat.id === targetCat.id) { const idx = oldCat.items.findIndex(i => i.id === tid); oldCat.items[idx] = { ...oldCat.items[idx], ...obj }; } else { oldCat.items = oldCat.items.filter(i => i.id !== tid); targetCat.items.push(obj); } tUpd++; } else { targetCat.items.push(obj); tAdd++; } rememberTitles([obj]); }); saveDatabase(); renderTodayView(); renderManageCategories(); renderManageTasks(); box.value = ''; showToast('✅ ادغام انجام شد: ' + cAdd + ' دسته جدید، ' + cUpd + ' دسته به‌روز، ' + tAdd + ' کار جدید، ' + tUpd + ' کار به‌روز'); }
 function resetToDefaultAll() {
     if (!confirm('آیا بخش‌ها و کارها به پیش‌فرض برگردد؟ (ثبت‌های روزانه حفظ می‌شود)')) return;
     db.categories = JSON.parse(JSON.stringify(defaultCategories));
