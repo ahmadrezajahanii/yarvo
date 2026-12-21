@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>یار‌وو | Yarvo — همراه تو در تمام مسیر زندگی</title>
+<title>Rama — همراه تو در تمام مسیر زندگی</title>
 <style>
 :root{--bg:#0b1120;--surface:#1e293b;--surface-light:#334155;--text:#f8fafc;--muted:#94a3b8;--primary:#38bdf8;--primary-dark:#0284c7;--accent:#a855f7;--success:#10b981;--warning:#f59e0b;--danger:#ef4444;--border:rgba(255,255,255,0.08);--radius:16px}
 body.light-mode{--bg:#f1f5f9;--surface:#ffffff;--surface-light:#e2e8f0;--text:#0f172a;--muted:#64748b;--border:rgba(15,23,42,0.1)}
@@ -129,10 +129,10 @@ input[type="text"],input[type="email"],input[type="password"],input[type="number
 <div class="modal-overlay" id="pinLockModal" style="z-index:200;background:var(--bg);">
     <div class="modal-card" style="text-align:center;max-width:320px;">
         <div class="brand-logo-circle" style="margin:0 auto 12px auto;width:50px;height:50px;font-size:1.5rem;">🔒</div>
-        <h3 style="margin-bottom:8px;color:var(--primary);">قفل امنیتی یار‌وو</h3>
+        <h3 style="margin-bottom:8px;color:var(--primary);">قفل امنیتی Rama</h3>
         <p style="font-size:.76rem;color:var(--muted);margin-bottom:14px;">رمز ۴ رقمی خود را وارد کنید:</p>
         <input type="password" id="pinUnlockInput" maxlength="4" inputmode="numeric" autocomplete="off" style="text-align:center;font-size:1.4rem;letter-spacing:8px;margin-bottom:12px;" placeholder="••••">
-        <button class="btn success" id="pinUnlockBtn" style="width:100%;padding:11px;">ورود به یار‌وو</button>
+        <button class="btn success" id="pinUnlockBtn" style="width:100%;padding:11px;">ورود به Rama</button>
     </div>
 </div>
 
@@ -140,7 +140,7 @@ input[type="text"],input[type="email"],input[type="password"],input[type="number
 <div class="modal-overlay" id="updateModal" style="z-index:190;">
     <div class="modal-card" style="text-align:center;max-width:360px;">
         <div class="brand-logo-circle" style="margin:0 auto 10px auto;width:48px;height:48px;font-size:1.4rem;">🚀</div>
-        <h3 style="color:var(--primary);margin-bottom:4px;">نسخه جدید یار‌وو منتشر شد!</h3>
+        <h3 style="color:var(--primary);margin-bottom:4px;">نسخه جدید Rama منتشر شد!</h3>
         <small style="color:var(--accent);font-weight:bold;display:block;margin-bottom:10px;" id="updateVersionBadge">نسخه جدید</small>
         <div style="background:var(--bg);padding:10px 12px;border-radius:10px;text-align:right;font-size:.78rem;color:var(--text);margin-bottom:14px;line-height:1.6;" id="updateChangelogBox"></div>
         <div style="display:flex;gap:8px;">
@@ -154,7 +154,7 @@ input[type="text"],input[type="email"],input[type="password"],input[type="number
     <div class="brand-area">
         <div class="brand-logo-circle">Y</div>
         <div class="brand-texts">
-            <h1>یار‌وو <span>Yarvo</span></h1>
+            <h1>Rama</h1>
             <p>همراه تو در تمام مسیر زندگی. | Your Life. One Companion.</p>
         </div>
     </div>
@@ -330,7 +330,7 @@ input[type="text"],input[type="email"],input[type="password"],input[type="number
         </div>
 
         <div class="section-card">
-            <h3>🎨 ۲. رنگ برند و ظاهر شخصی یار‌وو</h3>
+            <h3>🎨 ۲. رنگ برند و ظاهر شخصی Rama</h3>
             <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span style="font-size:.78rem;color:var(--muted);">انتخاب تم رنگی اصلی برنامه:</span>
                 <div class="color-swatch-row">
@@ -916,7 +916,7 @@ function handleServerVersionObject(vInfo, manualCheck = false) {
         $('updateDownloadLink').href = safeUrl(vInfo.update_url);
         $('updateLaterBtn').style.display = vInfo.force_update ? 'none' : 'inline-flex';
         $('updateModal').style.display = 'flex';
-    } else if (manualCheck) showToast(`✔ شما از آخرین نسخه یار‌وو (${APP_CURRENT_VERSION}) استفاده می‌کنید.`);
+    } else if (manualCheck) showToast(`✔ شما از آخرین نسخه Rama (${APP_CURRENT_VERSION}) استفاده می‌کنید.`);
 }
 async function checkServerVersion(manual = false) {
     if (manual) showToast('در حال بررسی آپدیت از سرور...');
@@ -1021,7 +1021,7 @@ function useStreakShieldPrompt() {
     const rec = db.records[selectedDateStr] || {};
     if (rec.shieldUsed) return showToast('🛡️ سپر محافظ برای این روز فعال است.');
     if ((db.gamification.shields || 0) <= 0) return alert('سپر محافظی ندارید! با رسیدن به هر سطح جدید (هر ۱۰۰ XP) یک سپر می‌گیرید.');
-    if (confirm('🛡️ آیا برای این روز از ۱ «سپر محافظ یار‌وو» استفاده شود تا استمرار نشکند؟')) {
+    if (confirm('🛡️ آیا برای این روز از ۱ «سپر محافظ Rama» استفاده شود تا استمرار نشکند؟')) {
         db.gamification.shields--; touchSnapshot(selectedDateStr).shieldUsed = true;
         saveDatabase(); updateGamificationBar(); renderTodayView(); showToast('🛡️ سپر محافظ فعال شد!');
     }
@@ -1321,7 +1321,7 @@ function renderAnalytics() {
 
 function generateFormattedReport(rangeType) {
     const title = rangeTitles[rangeType], dateList = getDatesForRange(rangeType);
-    let text = `✨ یار‌وو | Yarvo — همراه تو در تمام مسیر زندگی\n📊 ${title}\n----------------------------------------\n`;
+    let text = `✨ Rama — همراه تو در تمام مسیر زندگی\n📊 ${title}\n----------------------------------------\n`;
     if (rangeType === '1d') {
         const st = calcDateStats(selectedDateStr), mins = calcDateFocusMinutes(selectedDateStr);
         const entries = snapshotEntries(selectedDateStr), checks = db.records[selectedDateStr]?.checks || {}, focusMins = db.records[selectedDateStr]?.focusMinutes || {};
@@ -1365,7 +1365,7 @@ async function copyTextUniversal(text) {
     const tmp = document.createElement('textarea'); tmp.value = text; document.body.appendChild(tmp); tmp.select(); document.execCommand('copy'); document.body.removeChild(tmp); return true;
 }
 async function nativeShareText(title, text) {
-    if (window.Capacitor?.Plugins?.Share) { try { await window.Capacitor.Plugins.Share.share({ title, text, dialogTitle: 'اشتراک‌گذاری گزارش یار‌وو' }); return; } catch (e) {} }
+    if (window.Capacitor?.Plugins?.Share) { try { await window.Capacitor.Plugins.Share.share({ title, text, dialogTitle: 'اشتراک‌گذاری گزارش Rama' }); return; } catch (e) {} }
     if (navigator.share) { try { await navigator.share({ title, text }); return; } catch (e) {} }
     await copyTextUniversal(text); showToast('متن در کلیپ‌بورد کپی شد!');
 }
@@ -1381,7 +1381,7 @@ async function nativeExportAndShareFile(fileName, contentString, mimeType) {
     showToast(`فایل ${fileName} آماده شد`);
 }
 async function copyReportBox() { const b = $('reportTextOutput'); if (!b.value) generateFormattedReport('1d'); await copyTextUniversal(b.value); showToast('متن گزارش کپی شد!'); }
-async function shareReportText() { const b = $('reportTextOutput'); if (!b.value) generateFormattedReport('1d'); await nativeShareText('گزارش یار‌وو | Yarvo', b.value); }
+async function shareReportText() { const b = $('reportTextOutput'); if (!b.value) generateFormattedReport('1d'); await nativeShareText('گزارش Rama', b.value); }
 
 function csvCell(v) {
     let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
@@ -1394,7 +1394,7 @@ async function exportCSV() {
         const st = calcDateStats(iso);
         csv += [iso, getJalaliString(iso), getDayCodeFromISO(iso).name, st.pct + '%', calcDateFocusMinutes(iso), st.done, st.total, db.records[iso]?.note || ''].map(csvCell).join(',') + '\n';
     });
-    await nativeExportAndShareFile(`Yarvo_History_${selectedDateStr}.csv`, csv, 'text/csv;charset=utf-8;');
+    await nativeExportAndShareFile(`Rama_History_${selectedDateStr}.csv`, csv, 'text/csv;charset=utf-8;');
 }
 
 /* ---------------- مودال کار ---------------- */
@@ -1521,7 +1521,7 @@ function applyImportedBackup(text) {
     db = normalizeDb(parsed, db.settings);
     saveDatabase(); refreshAllUI(); showToast('✔ اطلاعات بازیابی شد!');
 }
-async function downloadBackupJSON() { await nativeExportAndShareFile(`Yarvo_Backup_${selectedDateStr}.json`, JSON.stringify(safeBackupObject(), null, 2), 'application/json'); }
+async function downloadBackupJSON() { await nativeExportAndShareFile(`Rama_Backup_${selectedDateStr}.json`, JSON.stringify(safeBackupObject(), null, 2), 'application/json'); }
 function importBackupJSON(event) {
     const file = event.target.files[0]; if (!file) return;
     if (file.size > 20 * 1024 * 1024) { event.target.value = ''; return alert('فایل بیش از حد بزرگ است.'); }
