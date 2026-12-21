@@ -1,4 +1,4 @@
-name: Build Yarvo Android App (APK & AAB)
+name: Build Rama Android App (APK & AAB)
 
 on:
   push:
@@ -40,7 +40,7 @@ jobs:
           cat << 'EOF' > capacitor.config.json
         {
           "appId": "ir.jahani.yarvo",
-          "appName": "یار‌وو",
+          "appName": "Rama",
           "webDir": "www",
           "bundledWebRuntime": false
         }
@@ -53,7 +53,7 @@ jobs:
         npx cap add android
         npx cap sync android
 
-    - name: 6. Restore Yarvo Logos & Set Persian App Name
+    - name: 6. Restore Rama Logos & Set App Name
       run: |
         if [ "$(ls -A /tmp/custom_res)" ]; then
           if [ ! -d "/tmp/custom_res/mipmap-anydpi-v26" ]; then
@@ -62,8 +62,8 @@ jobs:
           cp -rf /tmp/custom_res/* android/app/src/main/res/
         fi
         if [ -f "android/app/src/main/res/values/strings.xml" ]; then
-          sed -i 's|<string name="app_name">.*</string>|<string name="app_name">یار‌وو</string>|g' android/app/src/main/res/values/strings.xml
-          sed -i 's|<string name="title_activity_main">.*</string>|<string name="title_activity_main">یار‌وو</string>|g' android/app/src/main/res/values/strings.xml
+          sed -i 's|<string name="app_name">.*</string>|<string name="app_name">Rama</string>|g' android/app/src/main/res/values/strings.xml
+          sed -i 's|<string name="title_activity_main">.*</string>|<string name="title_activity_main">Rama</string>|g' android/app/src/main/res/values/strings.xml
         fi
 
     - name: 7. Configure Release Keystore (Secrets or Temporary Fallback)
@@ -141,8 +141,8 @@ jobs:
     - name: 9. Package Output Files
       run: |
         mkdir -p release-output
-        cp android/app/build/outputs/apk/release/app-release.apk release-output/Yarvo-v1.0-Release.apk
-        cp android/app/build/outputs/bundle/release/app-release.aab release-output/Yarvo-v1.0-Bazaar.aab
+        cp android/app/build/outputs/apk/release/app-release.apk release-output/Rama-v1.0-Release.apk
+        cp android/app/build/outputs/bundle/release/app-release.aab release-output/Rama-v1.0-Bazaar.aab
         if [ "$USING_PERSISTENT_KEYSTORE" != "true" ]; then
           cp android/app/yarvo-release-key.jks release-output/yarvo-release-key.jks
         fi
@@ -150,5 +150,5 @@ jobs:
     - name: 10. Upload Final Package (APK + AAB)
       uses: actions/upload-artifact@v4
       with:
-        name: Yarvo-Android-Release-Package
+        name: Rama-Android-Release-Package
         path: release-output/
