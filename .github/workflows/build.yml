@@ -13,6 +13,30 @@ jobs:
     - name: 1. Checkout Repository
       uses: actions/checkout@v6
 
+    - name: 1b. Extract App Version & Compute Version Code
+      run: |
+        set -euo pipefail
+        APP_VERSION="$(python3 - << 'PYEOF'
+        import re
+        from pathlib import Path
+        text = Path("index.html").read_text(encoding="utf-8", errors="ignore")
+        m = re.search(r"""APP_CURRENT_VERSION\s*=\s*['"]v?([^'"]+)['"]""", text)
+        print(m.group(1).strip() if m else "0.0.0")
+        PYEOF
+        )"
+        if [ -z "$APP_VERSION" ]; then
+          APP_VERSION="0.0.0"
+        fi
+        IFS='.' read -r MAJOR MINOR PATCH _ <<< "${APP_VERSION}.0.0"
+        MAJOR="${MAJOR//[^0-9]/}"; MAJOR="${MAJOR:-0}"
+        MINOR="${MINOR//[^0-9]/}"; MINOR="${MINOR:-0}"
+        PATCH="${PATCH//[^0-9]/}"; PATCH="${PATCH:-0}"
+        VERSION_CODE=$(( 10#$MAJOR * 1000000 + 10#$MINOR * 10000 + 10#$PATCH * 100 + (GITHUB_RUN_NUMBER % 100) ))
+        echo "APP_VERSION=${APP_VERSION}" >> "$GITHUB_ENV"
+        echo "VERSION_CODE=${VERSION_CODE}" >> "$GITHUB_ENV"
+        echo "Extracted APP_VERSION=${APP_VERSION}"
+        echo "Computed VERSION_CODE=${VERSION_CODE} (run #${GITHUB_RUN_NUMBER})"
+
     - name: 2. Setup Node.js
       uses: actions/setup-node@v6
       with:
@@ -52,6 +76,15 @@ jobs:
         npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/share@6 @capacitor/filesystem@6
         npx cap add android
         npx cap sync android
+
+    - name: 5a. Patch Android versionCode & versionName
+      run: |
+        set -euo pipefail
+        sed -i -E "s/^([[:space:]]*versionCode)[[:space:]]+[0-9]+/\1 ${VERSION_CODE}/" android/app/build.gradle
+        sed -i -E "s/^([[:space:]]*versionName)[[:space:]]+\"[^\"]*\"/\1 \"${APP_VERSION}\"/" android/app/build.gradle
+        grep -E "^[[:space:]]*versionCode[[:space:]]+${VERSION_CODE}$" android/app/build.gradle
+        grep -E "^[[:space:]]*versionName[[:space:]]+\"${APP_VERSION}\"$" android/app/build.gradle
+        echo "Patched android/app/build.gradle with versionCode ${VERSION_CODE} and versionName \"${APP_VERSION}\""
 
     - name: 5b. Inject Native Capacitor 6 Focus Control Plugin
       run: |
@@ -369,8 +402,8 @@ jobs:
     - name: 9. Package Output Files
       run: |
         mkdir -p release-output
-        cp android/app/build/outputs/apk/release/app-release.apk release-output/Rama-v1.0-Release.apk
-        cp android/app/build/outputs/bundle/release/app-release.aab release-output/Rama-v1.0-Bazaar.aab
+        cp android/app/build/outputs/apk/release/app-release.apk "release-output/Rama-v${APP_VERSION}-Release.apk"
+        cp android/app/build/outputs/bundle/release/app-release.aab "release-output/Rama-v${APP_VERSION}-Bazaar.aab"
         if [ "$USING_PERSISTENT_KEYSTORE" != "true" ]; then
           cp android/app/yarvo-release-key.jks release-output/yarvo-release-key.jks
         fi
@@ -378,5 +411,5 @@ jobs:
     - name: 10. Upload Final Package (APK + AAB)
       uses: actions/upload-artifact@v6
       with:
-        name: Rama-Android-Release-Package
+        name: Rama-v${{ env.APP_VERSION }}-Android-Release-Package
         path: release-output/
